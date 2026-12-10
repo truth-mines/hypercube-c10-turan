@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Upper Bound on the Hypercube C10 Edge Turán Density (< 27/100) and Negative Resolution of Pejić's Question"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving a new unconditional upper bound on
+    the asymptotic edge Turán density of the 10-cycle C10 in the n-dimensional hypercube Qn,
+    together with a self-contained formalization of Marston Conder's 1993 C6-free lower bound,
+    establishing pi_square(C10) <= 566231 / 2097152 < 27 / 100 < 1 / 3 <= pi_square(C6) and
+    negatively resolving Marko Pejić's open question "Is pi_square(C10) = pi_square(C6)?"
+    (arXiv:2608.12237, Section 4).
+    For every n >= 4 and every C10-free subgraph G <= Qn, we prove the explicit finite-n upper
+    bound edgeDensity G <= 566231 / 2097152 + 123879 / (n - 3), yielding edgeDensity G < 1 / 3
+    for all n >= 1,955,987, edgeDensity G < 27 / 100 for all n >= 6,494,827,315,204, and the
+    asymptotic bound pi_square(C10) <= 566231 / 2097152 (~0.2699999809) < 27 / 100. This improves
+    Pejić's Q3 flag-algebra upper bound of 0.3755 by more than 0.1055 and separates pi_square(C10)
+    strictly below Conder's 1 / 3 lower bound for C6.
+    The upper-bound proof combines: (1) two zero-density subcube obstruction lemmas ruling out
+    P5-dirty Q3-subcubes (O(1/n) density) and B5-dirty Q4-subcubes (O(1/(n-3)) density) in any
+    C10-free subgraph of Qn; (2) an exact integer Q4 flag-algebra / Kronecker SDP certificate at
+    scale S^2 = 65536 (DENOM = 6,291,456, TARGET_NUM = 1,698,693) with a rank-4 Q1 -> Q2 block
+    and a rank-7 Q2 -> Q3 block across all 6 Q2 isomorphism classes (765 clean extension rows),
+    certified purely inside Lean's kernel via decide +kernel on zero-Mathlib modules using
+    single-multiplication Kronecker dot products; (3) 14 pure-kernel graph-invariant verification
+    shards checking all 56 surviving canonical Aut(Q3) orbits among the 1,969 P5-clean Q3
+    subgraphs via depth-4 lookup tables, a pure-Nat B5 trie, and 2D (XMin, XMax) face bucketing;
+    and (4) full Aut(Q4) symmetry, dirty-subcube slack lifting (G_DIRTY = 486,807,195), and
+    oriented Q4 averaging over Qn.
+    On the lower-bound side, ConderLowerBound.lean formalizes Conder's explicit edge 3-coloring
+    of Qn for all n >= 1, proving that every color class is C6-free and extracting a C6-free
+    subgraph of edge density >= 1 / 3, hence 1 / 3 <= pi_square(C6).
+    All 10 headline theorems in Solution.lean match Challenge.lean with zero sorry outside
+    Challenge.lean, zero native_decide, and only Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05C35"
+    - "05C38"
+    - "90C22"
+sources:
+  - title: >-
+      Hypercube C10 Edge Turán Density Bound pi_square(C10) <= 566231/2097152 < 27/100 and
+      Negative Resolution of Pejić's Question via Q4 Kronecker SDP Certificates
+    type: original-proof
+    relationship: other
+    note: >-
+      Original self-contained Lean 4.35.0 proof establishing the P5-in-Q3 and B5-in-Q4
+      zero-density subcube lemmas, the exact integer Q4 Kronecker SDP certificate and 14
+      pure-kernel verification shards proving edgeDensity G <= 566231 / 2097152 + 123879 / (n - 3)
+      and pi_square(C10) <= 566231 / 2097152 < 27 / 100, and the strict separation
+      pi_square(C10) < pi_square(C6) negatively resolving Marko Pejić's question.
+  - title: "Hexagon-free subgraphs of hypercubes"
+    type: paper
+    id: "doi:10.1002/jgt.3190170405"
+    location: "Journal of Graph Theory 17(4) (1993), 477-479"
+    authors:
+      - Marston Conder
+    relationship: formalizes
+    note: >-
+      ConderLowerBound.lean formalizes Conder's explicit edge 3-coloring of Qn and proves
+      conder_c6_lower_bound (edge density >= 1/3 for all n >= 1) and hypercubeTuranDensity_c6_ge
+      (1/3 <= pi_square(C6)), making the separation pi_square(C10) < pi_square(C6) completely
+      self-contained.
+  - title: "On the Turán Density of C_10 in the Hypercube"
+    type: preprint
+    id: "arxiv:2608.12237"
+    location: "arXiv:2608.12237 (2026-08-12), Section 4"
+    authors:
+      - Marko Pejić
+    relationship: background
+    note: >-
+      Proved 1/12 <= pi_square(C10) <= 0.3755 using Q3 flag algebras and posed the open question
+      in Section 4 of whether pi_square(C10) = pi_square(C6). This formalization improves the
+      upper bound to <= 566231 / 2097152 < 27 / 100 and negatively resolves the question
+      (pejic_c10_lt_c6_turan_density, pejic_c10_ne_c6_turan_density).
+  - title: "C10 Has Positive Turán Density in the Hypercube"
+    type: paper
+    id: "doi:10.1002/jgt.23217"
+    location: "Journal of Graph Theory 109(1) (2025), 31-34 (arXiv:2402.19409)"
+    authors:
+      - Alexandr Grebennikov
+      - João Pedro Marciano
+    relationship: background
+    note: >-
+      Established that C10 has strictly positive edge Turán density in the hypercube
+      (pi_square(C10) > 0).
+  - title: "A note on short cycles in a hypercube"
+    type: paper
+    id: "doi:10.1016/j.disc.2006.05.008"
+    location: "Discrete Mathematics 306(18) (2006), 2212-2218"
+    authors:
+      - Maria Axenovich
+      - Ryan Martin
+    relationship: background
+    note: >-
+      Established early upper bounds on short even cycles in the hypercube, including
+      pi_square(C10) <= 1 / sqrt(2).
+  - title: "Subgraphs of a hypercube containing no small even cycles"
+    type: paper
+    id: "doi:10.1002/jgt.3190160311"
+    location: "Journal of Graph Theory 16(3) (1992), 273-286"
+    authors:
+      - Fan R. K. Chung
+    relationship: background
+    note: >-
+      Foundational study of even-cycle Turán densities in the hypercube Qn, including the
+      C6 upper-bound problem and extremal behavior of C_{2k}-free subgraphs.
+  - title: "Turán densities of hypercubes"
+    type: preprint
+    id: "arxiv:1201.3587"
+    location: "arXiv:1201.3587 (2012-01-17)"
+    authors:
+      - Rahil Baber
+    relationship: background
+    note: >-
+      Introduced hypercube flag-algebra semidefinite programming bounds on Q3 and Q4 for even
+      cycles and subcubes in Qn.
+related_formalizations:
+  - id: "https://github.com/truth-mines/hypercube-c6-turan"
+    relationship: adapts
+    note: >-
+      Companion Palomar Registry entry PALOMAR-2026-12-03-000065 proving pi_e(C6) <=
+      36037459 / 100663296 < 179 / 500. This repository adapts the QVert / hypercubeGraph /
+      OrientedSubcube definitions and vendored KroneckerSDP infrastructure to establish an
+      independent Q4 certificate for C10 (< 27 / 100) together with Conder's C6 lower bound
+      (>= 1 / 3), settling Pejić's question pi_square(C10) != pi_square(C6).
+status:
+  scope: >-
+    Complete sorry-free, unconditional Lean 4.35.0 formalization of all 10 headline theorems in
+    Challenge.lean using only Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound), zero native_decide, zero external unproved hypotheses, and zero sorries outside
+    Challenge.lean. All integer Q1 -> Q2 and Q2 -> Q3 Gram inequalities and all 14 clean-Q4
+    verification shards (56 surviving canonical Aut(Q3) orbits over 1,969 P5-clean Q3 subgraphs)
+    plus the local Q3 monochromatic C6-free check for Conder's coloring are verified purely inside
+    Lean's kernel via decide +kernel. Formalizing Pejić's lower bound pi_square(C10) >= 1/12 or
+    determining the exact value of pi_square(C10) is outside the scope of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: HypercubeC10Turan.hypercube_c10_edge_density_le_exact_const
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercube_c10_edge_density_lt_third
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercube_c10_edge_density_lt_twenty_seven_hundredths
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercube_c10_asymptotic_exact_bound
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercubeTuranDensity_c10_le
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercubeTuranDensity_c10_lt_twenty_seven_hundredths
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.conder_c6_lower_bound
+      file: HypercubeC10Turan/ConderLowerBound.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.hypercubeTuranDensity_c6_ge
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.pejic_c10_lt_c6_turan_density
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: HypercubeC10Turan.pejic_c10_ne_c6_turan_density
+      file: HypercubeC10Turan/Main.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to
+        Q4 flag-algebra SDP synthesis, integer Kronecker certificate rounding and shard generation,
+        Lean 4.35.0 formalization of all proof and certificate modules (including Conder's 1993
+        lower bound), standalone Palomar Comparator packaging, live bibliographic verification,
+        and automated preflight auditing.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
+    and check that all 10 theorem declarations in Solution.lean match Challenge.lean using only
+    the permitted standard axioms (propext, Classical.choice, Quot.sound). Literature comparisons
+    (Pejić 2026 upper bound 0.3755, Axenovich-Martin 2006, Grebennikov-Marciano 2025) are
+    bibliographic context and not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    All 10 headline theorems are completely unconditional with zero external assumptions. Four
+    modeling details are noted explicitly for reviewers:
+    (1) Hypercube and cycle definitions: Qn is represented as SimpleGraph (Fin n -> Bool) with
+    adjacency by single-coordinate Boolean flip (hypercubeGraph n), and HasC6 / HasC10 assert
+    an embedding f : Fin k ↪ QVert n with adjacent cyclic consecutive vertices f k and f (k + 1)
+    under modular Fin k addition.
+    (2) Edge density and Turán density: edgeDensity G = |E(G)| / (n * 2^(n - 1)) uses a
+    DecidableRel G.Adj instance (which is classical/exists for every SimpleGraph on a finite
+    vertex type QVert n), extremalEdgeDensity P n takes sSup over all decidable subgraphs
+    satisfying P, and hypercubeTuranDensity P takes Filter.limsup over Filter.atTop. For n = 0
+    the denominator n * 2^(n - 1) is 0, which does not affect Filter.limsup or any theorem
+    quantified over n >= 1 or n >= 4.
+    (3) Conder's 1993 3-coloring: Conder's color (leftOnes - rightOnes) mod 3 is encoded
+    equivalently in natural-number arithmetic as (leftOnes u i + 2 * rightOnes u i) % 3 in Fin 3,
+    and monochromatic C6-freeness is proved by projecting any 6-cycle onto its 3 active axes and
+    exhaustively checking the finite Q3 transition system via decide +kernel.
+    (4) Exact rational simplification: Averaging.lean proves the unrounded four-tail finite-n
+    master bound hypercube_c10_edge_density_exact; Main.lean simplifies the O(1/(n-3)) tail to
+    the single explicit constant 123879 / (n - 3) in hypercube_c10_edge_density_le_exact_const.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated statement fidelity, axiom, zero-_private Challenge, and Palomar Comparator verification
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. A live Palomar Registry search confirmed
+    no duplicate C10 Turán density formalization exists (the companion entry
+    PALOMAR-2026-12-03-000065 proves strictly an upper bound on C6).
+alignment:
+  namespace: HypercubeC10Turan
+  statements:
+    - source: "Explicit finite-n upper bound for C10-free subgraphs of Qn (n >= 4)"
+      lean: "HypercubeC10Turan.hypercube_c10_edge_density_le_exact_const"
+      module: Challenge
+      status: proved
+      note: "Proves edgeDensity G <= 566231 / 2097152 + 123879 / (n - 3) for every n >= 4 and C10-free G <= Qn."
+    - source: "Explicit finite-n separation below 1/3 for n >= 1,955,987"
+      lean: "HypercubeC10Turan.hypercube_c10_edge_density_lt_third"
+      module: Challenge
+      status: proved
+      note: "Shows every C10-free subgraph of Qn with n >= 1,955,987 has edgeDensity G < 1 / 3."
+    - source: "Explicit finite-n threshold below 27/100 for n >= 6,494,827,315,204"
+      lean: "HypercubeC10Turan.hypercube_c10_edge_density_lt_twenty_seven_hundredths"
+      module: Challenge
+      status: proved
+      note: "Shows every C10-free subgraph of Qn with n >= 6,494,827,315,204 has edgeDensity G < 27 / 100."
+    - source: "Uniform epsilon-form asymptotic upper bound pi_square(C10) <= 566231 / 2097152"
+      lean: "HypercubeC10Turan.hypercube_c10_asymptotic_exact_bound"
+      module: Challenge
+      status: proved
+      note: "For every epsilon > 0, produces an explicit dimension cutoff N beyond which edgeDensity G < 566231 / 2097152 + epsilon."
+    - source: "Asymptotic limsup upper bound pi_square(C10) <= 566231 / 2097152"
+      lean: "HypercubeC10Turan.hypercubeTuranDensity_c10_le"
+      module: Challenge
+      status: proved
+      note: "Bounds Filter.limsup extremalEdgeDensity (@IsC10Free) atTop <= 566231 / 2097152."
+    - source: "Strict asymptotic bound pi_square(C10) < 27 / 100 = 0.27"
+      lean: "HypercubeC10Turan.hypercubeTuranDensity_c10_lt_twenty_seven_hundredths"
+      module: Challenge
+      status: proved
+      note: "Improves Pejić's Q3 flag-algebra upper bound 0.3755 below 0.27."
+    - source: "Conder (1993) C6-free 3-coloring lower bound for every n >= 1"
+      lean: "HypercubeC10Turan.conder_c6_lower_bound"
+      module: Challenge
+      status: proved
+      note: "Constructs an explicit C6-free subgraph G <= Qn with edgeDensity G >= 1 / 3 for every n >= 1."
+    - source: "Conder (1993) asymptotic lower bound 1/3 <= pi_square(C6)"
+      lean: "HypercubeC10Turan.hypercubeTuranDensity_c6_ge"
+      module: Challenge
+      status: proved
+      note: "Lifts conder_c6_lower_bound to Filter.limsup extremalEdgeDensity (@IsC6Free) atTop >= 1 / 3."
+    - source: "Strict separation pi_square(C10) < pi_square(C6)"
+      lean: "HypercubeC10Turan.pejic_c10_lt_c6_turan_density"
+      module: Challenge
+      status: proved
+      note: "Combines pi_square(C10) <= 566231 / 2097152 < 1 / 3 <= pi_square(C6)."
+    - source: "Negative resolution of Marko Pejić's question (arXiv:2608.12237, Section 4): pi_square(C10) != pi_square(C6)"
+      lean: "HypercubeC10Turan.pejic_c10_ne_c6_turan_density"
+      module: Challenge
+      status: proved
+      note: "Directly refutes the equality pi_square(C10) = pi_square(C6) asked by Pejić (2026)."
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

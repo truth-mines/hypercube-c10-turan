@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HypercubeC10Turan.hypercube_c10_edge_density_le_exact_const",
+    "HypercubeC10Turan.hypercube_c10_edge_density_lt_third",
+    "HypercubeC10Turan.hypercube_c10_edge_density_lt_twenty_seven_hundredths",
+    "HypercubeC10Turan.hypercube_c10_asymptotic_exact_bound",
+    "HypercubeC10Turan.hypercubeTuranDensity_c10_le",
+    "HypercubeC10Turan.hypercubeTuranDensity_c10_lt_twenty_seven_hundredths",
+    "HypercubeC10Turan.conder_c6_lower_bound",
+    "HypercubeC10Turan.hypercubeTuranDensity_c6_ge",
+    "HypercubeC10Turan.pejic_c10_lt_c6_turan_density",
+    "HypercubeC10Turan.pejic_c10_ne_c6_turan_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
